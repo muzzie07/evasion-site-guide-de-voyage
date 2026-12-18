@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Évasion - Guide de voyage</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <script src="js/donnees.js" defer></script>
+    <script src="js/commun.js" defer></script>
+    <script src="js/accueil.js" defer></script>
+</head>
+<body>
+
+    <!-- Bandeau du haut -->
+    <div class="bandeau">
+        <a href="destinations.html#tunisie">Tunisie</a>
+        <a href="destinations.html#monde">Monde</a>
+        <a href="bourdain.html">Bourdain</a>
+        <a href="preferences.html">Voyage sur mesure</a>
+    </div>
+
+    <!-- En-tête -->
+    <header>
+        <div class="conteneur entete">
+            <a href="index.html" class="logo"><img src="images/logo.jpg" alt="Logo Évasion"><span class="logo-texte">Évasion<span>GUIDE DE VOYAGE</span></span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="preferences.html">Mes préférences</a></li>
+                    <li><a href="bourdain.html">Bourdain</a></li>
+                </ul>
+            </nav>
+            <div class="actions">
+                <button class="btn-sombre" id="btnSombre" title="Mode sombre">🌙</button>
+                <a href="preferences.html" class="btn">Commencer</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Bloc principal : texte à gauche, diaporama à droite -->
+        <section class="hero">
+            <div class="hero-texte">
+                <div>
+                    <p class="salutation" id="salutation">Bienvenue</p>
+                    <h1>Les plus beaux voyages à faire en 2027</h1>
+                </div>
+                <div>
+                    <p>Des plages de Djerba aux dunes du Sahara, des ruelles de Sidi Bou Saïd aux grandes villes du monde : trouvez le voyage qui vous ressemble, et partez.</p>
+                    <a href="destinations.html" class="btn">Explorer</a>
+                    <a href="preferences.html" class="btn btn-clair">Voyage sur mesure</a>
+                </div>
+            </div>
+            <div class="hero-images">
+                <img src="images/slide-sahara.webp" alt="Dromadaires dans les dunes de Douz au coucher du soleil" class="grande" id="diapoImage">
+                <img src="images/sidibousaid.jpg" alt="Sidi Bou Saïd" class="petite">
+                <button class="diapo-btn diapo-prec" id="diapoPrec" title="Image précédente">◀</button>
+                <button class="diapo-btn diapo-suiv" id="diapoSuiv" title="Image suivante">▶</button>
+                <p class="legende" id="diapoLegende">Le Sahara, Douz</p>
+            </div>
+        </section>
+
+        <!-- 2. Pourquoi Évasion -->
+        <section class="section-bleue">
+            <div class="conteneur centre">
+                <p class="etiquette">Pourquoi Évasion ?</p>
+                <h2>Construisez le voyage de vos rêves</h2>
+                <p class="intro">Un guide simple pour découvrir la Tunisie et le monde, comparer les destinations et recevoir vos idées de voyage par email.</p>
+                <div class="atouts">
+                    <div class="atout">
+                        <div class="icone">🧭</div>
+                        <h3>Sur mesure</h3>
+                        <p>Dites-nous ce que vous aimez, on vous propose les destinations idéales.</p>
+                    </div>
+                    <div class="atout">
+                        <div class="icone">🌴</div>
+                        <h3>La Tunisie d'abord</h3>
+                        <p>Plages, désert, médinas et sites antiques : notre pays à l'honneur.</p>
+                    </div>
+                    <div class="atout">
+                        <div class="icone">✉️</div>
+                        <h3>Tout par email</h3>
+                        <p>Recevez vos destinations et vos liens de réservation dans votre boîte mail.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. La Tunisie à l'honneur (liste numérotée, remplie par JS à l'étape 5) -->
+        <section>
+            <div class="conteneur">
+                <p class="etiquette centre">La Tunisie à l'honneur</p>
+                <h2 class="centre">Nos coups de cœur tunisiens</h2>
+                <p class="intro centre">Trois destinations à ne pas manquer cette année.</p>
+
+                <div id="listeTunisie">
+                    <div class="numero-ligne">
+                        <div class="numero-image"><img src="images/djerba.jpg" alt="Djerba"></div>
+                        <div class="numero-texte">
+                            <p class="numero">1 / 3</p>
+                            <h3>Djerba, l'île des rêves</h3>
+                            <p>Plages de sable fin, eau turquoise, villages blancs et la synagogue de la Ghriba : Djerba est parfaite pour se détendre au soleil.</p>
+                            <a href="destination.html?id=djerba" class="btn btn-clair">Voir la destination</a>
+                        </div>
+                    </div>
+                    <div class="numero-ligne">
+                        <div class="numero-image"><img src="images/tozeur.jpg" alt="Tozeur"></div>
+                        <div class="numero-texte">
+                            <p class="numero">2 / 3</p>
+                            <h3>Tozeur, la porte du désert</h3>
+                            <p>Une palmeraie immense, des maisons en briques ocres et les décors de cinéma au milieu des dunes.</p>
+                            <a href="destination.html?id=tozeur" class="btn btn-clair">Voir la destination</a>
+                        </div>
+                    </div>
+                    <div class="numero-ligne">
+                        <div class="numero-image"><img src="images/sidibousaid.jpg" alt="Sidi Bou Saïd"></div>
+                        <div class="numero-texte">
+                            <p class="numero">3 / 3</p>
+                            <h3>Sidi Bou Saïd, en bleu et blanc</h3>
+                            <p>Le village le plus photographié du pays, perché au-dessus du golfe de Tunis, avec ses portes bleues et ses cafés.</p>
+                            <a href="destination.html?id=sidibousaid" class="btn btn-clair">Voir la destination</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Comment ça marche -->
+        <section class="section-bleue">
+            <div class="conteneur centre">
+                <p class="etiquette">Comment ça marche</p>
+                <h2>Votre voyage en 4 étapes</h2>
+                <div class="etapes">
+                    <div>
+                        <div class="etape-num">1</div>
+                        <h3>Choisissez</h3>
+                        <p>Parcourez les destinations ou faites le formulaire de préférences.</p>
+                    </div>
+                    <div>
+                        <div class="etape-num">2</div>
+                        <h3>Découvrez</h3>
+                        <p>Activités, météo et conseils pour chaque destination.</p>
+                    </div>
+                    <div>
+                        <div class="etape-num">3</div>
+                        <h3>Recevez</h3>
+                        <p>Vos destinations idéales arrivent par email.</p>
+                    </div>
+                    <div>
+                        <div class="etape-num">4</div>
+                        <h3>Réservez</h3>
+                        <p>Un clic sur les liens Booking, Airbnb ou vols.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Destination du jour + compte à rebours (remplis par JS à l'étape 5) -->
+        <section>
+            <div class="conteneur centre">
+                <p class="etiquette">Destination du jour</p>
+                <h2 id="destinationJour">...</h2>
+                <p class="intro" id="compteRebours">...</p>
+                <a href="destinations.html" class="btn" id="lienJour">Toutes les destinations</a>
+            </div>
+        </section>
+
+        <!-- 6. Témoignages -->
+        <section class="section-grise">
+            <div class="conteneur centre">
+                <p class="etiquette">Ce que disent nos voyageurs</p>
+                <h2 class="titre-serif">Plus de 500 voyageurs conquis</h2>
+                <div class="temoignages">
+                    <div class="temoignage">
+                        <p class="etoiles">★★★★★</p>
+                        <p>« J'ai rempli le formulaire et reçu Djerba par email avec les liens pour réserver. Une semaine parfaite ! »</p>
+                        <strong>Amira - Djerba, 7 jours</strong>
+                    </div>
+                    <div class="temoignage">
+                        <p class="etoiles">★★★★★</p>
+                        <p>« Le formulaire de préférences m'a proposé Tozeur. Je n'y avais jamais pensé, c'était magique ! »</p>
+                        <strong>Youssef - Tozeur, 4 jours</strong>
+                    </div>
+                    <div class="temoignage">
+                        <p class="etoiles">★★★★☆</p>
+                        <p>« Des fiches claires avec la météo de chaque mois. Parfait pour préparer Istanbul. »</p>
+                        <strong>Sarra - Istanbul, 5 jours</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Appel à l'action -->
+        <section class="appel">
+            <div class="conteneur">
+                <h2>Plus d'inspiration, par ici</h2>
+                <p>Répondez à quelques questions et recevez vos destinations idéales par email.</p>
+                <a href="preferences.html" class="btn btn-blanc">Mes préférences</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <div class="conteneur">
+            <div class="pied">
+                <div>
+                    <a href="index.html" class="logo">Évasion</a>
+                    <p>Le guide de voyage qui met la Tunisie à l'honneur, sans oublier le reste du monde.</p>
+                </div>
+                <div>
+                    <h3>Explorer</h3>
+                    <ul>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="preferences.html">Mes préférences</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Évasion</h3>
+                    <ul>
+                        <li><a href="bourdain.html">Anthony Bourdain</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="copyright">© <span id="annee">2026</span> Évasion - Projet de développement web, ISET</p>
+        </div>
+    </footer>
+
+</body>
+</html>

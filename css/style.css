@@ -1,0 +1,1157 @@
+/* =========================================================
+   Évasion - Guide de voyage
+   Feuille de style unique pour toutes les pages
+   Palette « Méditerranée » : bleu profond, sable, terracotta
+   ========================================================= */
+
+/* ---------- 1. Réglages généraux ---------- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #1d2731;            /* texte presque noir */
+    background-color: #ffffff;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    background-color: #e6dccb; /* couleur visible tant que l'image manque */
+}
+
+a {
+    color: #0b3d91;
+}
+
+h1, h2, h3 {
+    font-family: "Arial Black", Arial, sans-serif;
+    line-height: 1.15;
+    color: #1d2731;
+}
+
+h1 { font-size: 56px; }
+h2 { font-size: 36px; margin-bottom: 16px; }
+h3 { font-size: 22px; margin-bottom: 8px; }
+
+/* Conteneur centré utilisé dans chaque section */
+.conteneur {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    padding: 80px 0;
+}
+
+/* Petit titre au-dessus des sections (style « étiquette ») */
+.etiquette {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #c8553d;            /* terracotta */
+    margin-bottom: 10px;
+}
+
+.centre {
+    text-align: center;
+}
+
+.intro {
+    max-width: 720px;
+    margin: 0 auto 40px;
+    font-size: 19px;
+}
+
+/* ---------- 2. Boutons ---------- */
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border: 2px solid #1d2731;
+    border-radius: 40px;
+    background-color: #1d2731;
+    color: #ffffff;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #c8553d;
+    border-color: #c8553d;
+}
+
+.btn-clair {                    /* bouton transparent à bordure */
+    background-color: transparent;
+    color: #1d2731;
+}
+
+.btn-clair:hover {
+    color: #ffffff;
+}
+
+.btn-blanc {                    /* bouton sur fond bleu */
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #0b3d91;
+}
+
+/* ---------- 3. Bandeau du haut ---------- */
+.bandeau {
+    background-color: #1d2731;
+    text-align: center;
+    padding: 8px 0;
+}
+
+.bandeau a {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    margin: 0 14px;
+}
+
+.bandeau a:hover {
+    color: #8ec5ea;
+}
+
+/* ---------- 4. En-tête et menu ---------- */
+header {
+    background-color: #f3f3f3;
+    border-bottom: 1px solid #dddddd;
+    position: sticky;           /* le menu reste visible en descendant */
+    top: 0;
+    z-index: 10;
+}
+
+.entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;             /* le logo ne se réduit pas */
+    white-space: nowrap;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    font-weight: bold;
+    color: #0b3d91;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.logo img {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+}
+
+.logo-texte span {
+    display: block;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #c8553d;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 22px;
+}
+
+nav a {
+    color: #1d2731;
+    font-weight: bold;
+    font-size: 15px;
+    white-space: nowrap;        /* « Mes préférences » sur une seule ligne */
+    text-decoration: none;
+    padding-bottom: 4px;
+    border-bottom: 3px solid transparent;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.actif {                   /* « actif » = page en cours (ajouté par JS) */
+    color: #0b3d91;
+    border-bottom-color: #c8553d;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-sombre {                   /* bouton mode sombre (lune) */
+    background: none;
+    border: 2px solid #1d2731;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* ---------- 5. Accueil : bloc principal (hero) ---------- */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: #fbe9d7;  /* sable clair */
+    padding: 0;
+}
+
+.hero-texte {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 80px 90px 60px 8%;   /* marge à droite pour la petite photo */
+}
+
+.hero-texte h1 {
+    margin-bottom: 30px;
+}
+
+.hero-texte p {
+    font-size: 21px;
+    margin-bottom: 30px;
+}
+
+.salutation {                   /* « Bonjour ! » généré par JS */
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c8553d;
+    margin-bottom: 14px;
+}
+
+.hero-images {
+    position: relative;
+    min-height: 640px;
+}
+
+.hero-images .grande {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-images .petite {          /* petite photo qui chevauche la grande */
+    position: absolute;
+    left: -50px;
+    bottom: 40px;
+    width: 45%;
+    height: 50%;
+    object-fit: cover;
+    border: 8px solid #fbe9d7;
+}
+
+/* Boutons du diaporama */
+.diapo-btn {
+    position: absolute;
+    top: 45%;
+    background-color: rgba(255, 255, 255, 0.85);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.diapo-btn:hover {
+    background-color: #c8553d;
+    color: #ffffff;
+}
+
+.diapo-prec { right: 80px; }
+.diapo-suiv { right: 20px; }
+
+.legende {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    background-color: rgba(29, 39, 49, 0.8);
+    color: #ffffff;
+    padding: 6px 14px;
+    font-size: 14px;
+}
+
+/* ---------- 6. Bandeau de page (pages intérieures) ---------- */
+.titre-page {
+    /* image de la bannière (avion) avec la couleur bleue en secours */
+    /* un voile bleu foncé par-dessus l'image pour que le texte reste lisible */
+    background: linear-gradient(rgba(11, 61, 145, 0.75), rgba(11, 61, 145, 0.75)),
+                #0b3d91 url("../images/banniere.jpg") center / cover no-repeat;
+    color: #ffffff;
+    padding: 90px 0 70px;
+}
+
+.titre-page h1 {
+    color: #ffffff;
+}
+
+/* Page Bourdain : sa photo dans le train, assombrie à gauche pour le texte */
+.titre-bourdain {
+    background: linear-gradient(to right, rgba(29, 39, 49, 0.85), rgba(29, 39, 49, 0.1)),
+                #1d2731 url("../images/bourdain-banniere.jpg") center / cover no-repeat;
+    padding: 140px 0 120px;
+}
+
+/* Page Mes préférences : la mer vue entre des arcades, assombrie à gauche pour le texte */
+.titre-preferences {
+    background: linear-gradient(to right, rgba(29, 39, 49, 0.85), rgba(29, 39, 49, 0.15)),
+                #1d2731 url("../images/preferences-banniere.jpg") center / cover no-repeat;
+    padding: 140px 0 120px;
+}
+
+.titre-page .etiquette {
+    color: #fbe9d7;
+}
+
+.titre-page p {
+    font-size: 20px;
+    max-width: 700px;
+    margin-top: 16px;
+}
+
+/* ---------- 7. Section bleu pâle avec 3 atouts ---------- */
+.section-bleue {
+    background-color: #e3effa;
+}
+
+.atouts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.atout {
+    background-color: #9fcbee;
+    padding: 34px 26px;
+    text-align: center;
+}
+
+.atout .icone {
+    font-size: 42px;
+}
+
+.atout h3 {
+    font-family: Arial, sans-serif;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #1d2731;
+    padding-bottom: 10px;
+    margin: 12px 0;
+}
+
+/* ---------- 8. Liste numérotée « Tunisie à l'honneur » ---------- */
+.numero-ligne {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 70px;
+}
+
+.numero-ligne:nth-child(even) .numero-image {  /* une ligne sur deux : image à droite */
+    order: 2;
+}
+
+.numero-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+.numero {
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+    color: #c8553d;
+    border-bottom: 2px solid #1d2731;
+    display: inline-block;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+}
+
+.numero-texte p {
+    margin-bottom: 22px;
+}
+
+/* ---------- 9. Cartes de destinations ---------- */
+.grille-cartes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.carte {
+    background-color: #ffffff;
+    border: 1px solid #e4e4e4;
+    transition: 0.3s;
+}
+
+.carte:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.carte img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.carte-corps {
+    padding: 20px;
+}
+
+.carte-meta {
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #666666;
+    margin-bottom: 6px;
+}
+
+.carte-infos {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0 18px;
+    font-weight: bold;
+}
+
+.badge-tunisie {
+    display: inline-block;
+    background-color: #c8553d;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 8px;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+/* Barre de recherche de la page Destinations */
+.zone-recherche {
+    max-width: 640px;
+    padding-top: 50px;
+}
+
+.zone-recherche .champ {
+    margin-bottom: 0;
+}
+
+.aucun-resultat {
+    display: none;              /* affiché par JS si rien ne correspond */
+    text-align: center;
+    padding: 40px;
+    margin: 30px 0 60px;
+    border: 2px dashed #9fcbee;
+    font-size: 19px;
+}
+
+/* ---------- 10. Étapes « Comment ça marche » ---------- */
+.etapes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    text-align: center;
+}
+
+.etape-num {
+    width: 60px;
+    height: 60px;
+    line-height: 56px;
+    margin: 0 auto 16px;
+    border: 2px solid #0b3d91;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: bold;
+    color: #0b3d91;
+}
+
+/* ---------- 11. Témoignages (fond gris) ---------- */
+.section-grise {
+    background-color: #f3f3f3;
+}
+
+.titre-serif {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+}
+
+.temoignages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.temoignage {
+    background-color: #ffffff;
+    padding: 28px;
+}
+
+.temoignage .etoiles {
+    color: #c8553d;
+    letter-spacing: 3px;
+}
+
+.temoignage p {
+    font-style: italic;
+    margin: 12px 0;
+}
+
+/* ---------- 12. Grand bandeau bleu d'appel à l'action ---------- */
+.appel {
+    background-color: #0b3d91;
+    color: #ffffff;
+    text-align: center;
+}
+
+.appel h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.appel p {
+    margin-bottom: 26px;
+}
+
+/* ---------- 13. Formulaires ---------- */
+.formulaire {
+    max-width: 760px;
+    background-color: #ffffff;
+    border: 1px solid #e4e4e4;
+    padding: 40px;
+    margin: 0 auto;
+}
+
+.champ {
+    margin-bottom: 22px;
+}
+
+.champ label,
+.champ .libelle {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.champ input[type="text"],
+.champ input[type="email"],
+.champ input[type="number"],
+.champ input[type="date"],
+.champ input[type="tel"],
+.champ select,
+.champ textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b9b9b9;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+}
+
+.champ input:focus,
+.champ select:focus,
+.champ textarea:focus {
+    outline: 2px solid #0b3d91;
+}
+
+.choix label {                  /* boutons radio et cases à cocher */
+    display: inline-block;
+    font-weight: normal;
+    margin-right: 18px;
+}
+
+.erreur input,
+.erreur select,
+.erreur textarea {
+    border-color: #c0392b;
+    background-color: #fdecea;
+}
+
+.message-erreur {
+    color: #c0392b;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.valide input,
+.valide select,
+.valide textarea {
+    border-color: #2a9d8f;
+}
+
+/* Page Mes préférences */
+.formulaire .btn {
+    margin-right: 10px;
+}
+
+/* Message « Vérifiez votre boîte mail » affiché à la place du formulaire */
+.confirmation {
+    display: none;              /* affiché par JS après l'envoi */
+    padding: 120px 0;
+}
+
+.confirmation-icone {
+    font-size: 72px;
+    margin-bottom: 10px;
+}
+
+/* ---------- 14. Tableaux ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+    border: 1px solid #dddddd;
+    padding: 10px 14px;
+    text-align: left;
+}
+
+th {
+    background-color: #0b3d91;
+    color: #ffffff;
+}
+
+tr:nth-child(even) td {
+    background-color: #f7f7f7;
+}
+
+/* ---------- 15. Pied de page ---------- */
+footer {
+    background-color: #1d2731;
+    color: #cfd6dd;
+    padding: 60px 0 30px;
+}
+
+.pied {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+footer h3 {
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+footer ul {
+    list-style: none;
+}
+
+footer a {
+    color: #cfd6dd;
+    text-decoration: none;
+    line-height: 2;
+}
+
+footer a:hover {
+    color: #ffffff;
+}
+
+footer .logo {
+    color: #ffffff;
+    margin-bottom: 14px;
+    display: inline-block;
+}
+
+.copyright {
+    border-top: 1px solid #3a4652;
+    padding-top: 20px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ---------- 15 bis. Fiche destination ---------- */
+.titre-fiche {
+    padding: 160px 0 120px;     /* bandeau plus haut pour bien voir la photo */
+}
+
+.introuvable {
+    display: none;              /* affiché par JS si l'id est inconnu */
+}
+
+.fiche {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.fiche-description {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.liste-activites {
+    list-style: none;
+}
+
+.liste-activites li {
+    padding: 12px 0 12px 34px;
+    border-bottom: 1px solid #e4e4e4;
+    position: relative;
+}
+
+.liste-activites li::before {   /* petite flèche terracotta devant chaque activité */
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: #c8553d;
+    font-weight: bold;
+}
+
+/* Encadré « En bref » en forme de ticket de caisse */
+.fiche-infos {
+    position: relative;         /* pour placer les dents du ticket */
+    background-color: #e3effa;
+    border-top: 6px solid #c8553d;
+    padding: 30px 30px 50px;
+    font-family: "Courier New", Courier, monospace;
+}
+
+/* Bord du bas découpé en triangles : deux dégradés de la couleur du fond
+   de la page dessinent les creux entre les dents, répétés tous les 32px */
+.fiche-infos::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 16px;
+    background-image: linear-gradient(225deg, transparent 22.6px, #ffffff 22.6px),
+                      linear-gradient(135deg, transparent 22.6px, #ffffff 22.6px);
+    background-size: 32px 16px;
+}
+
+.ticket-titre {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 2px;
+}
+
+.ticket-sous,
+.ticket-fin {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #666666;
+}
+
+.ticket-sous {
+    padding-bottom: 14px;
+    border-bottom: 2px dashed #1d2731;   /* ligne pointillée comme sur un ticket */
+}
+
+.ticket-fin {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 2px dashed #1d2731;
+}
+
+.tableau-infos {
+    margin-top: 10px;
+}
+
+.tableau-infos td {
+    border: none;
+    border-bottom: 1px dashed #9fcbee;
+    background-color: transparent;
+    padding: 10px 0;
+}
+
+.tableau-infos td:last-child {
+    font-weight: bold;
+    text-align: right;
+}
+
+.tableau-infos tr:nth-child(even) td {
+    background-color: transparent;
+}
+
+.liens-reservation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.liens-reservation .btn {
+    padding: 10px 18px;
+}
+
+/* Tableau météo */
+.meteo {
+    max-width: 760px;
+}
+
+.mois-chaud td,
+tr.mois-chaud:nth-child(even) td {
+    background-color: #fbe9d7;
+    font-weight: bold;
+}
+
+/* ---------- 15 ter. Page Bourdain ---------- */
+/* Son histoire : texte à gauche, frise à droite */
+.histoire {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.histoire-texte p {
+    margin-bottom: 16px;
+}
+
+.frise {
+    list-style: none;
+    border-left: 3px solid #c8553d;   /* ligne verticale de la frise */
+    padding-left: 26px;
+}
+
+.frise li {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.frise li::before {                   /* point sur la ligne */
+    content: "";
+    position: absolute;
+    left: -35px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #0b3d91;
+}
+
+.frise strong {
+    display: block;
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 20px;
+    color: #0b3d91;
+}
+
+/* Mur du souvenir : photos encadrées comme des tirages épinglés */
+.mur {
+    background-color: #1d2731;
+    color: #e6e6e6;
+}
+
+.mur h2 {
+    color: #ffffff;
+}
+
+.mur-photos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.souvenir {
+    background-color: #ffffff;
+    padding: 12px 12px 34px;     /* bord plus large en bas, comme un tirage photo */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    transform: rotate(-2deg);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.souvenir:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.souvenir:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.souvenir img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* La grande citation */
+.citation {
+    background-color: #fbe9d7;        /* sable */
+    padding: 110px 0;
+}
+
+.citation-texte {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 96px;
+    line-height: 1.1;
+    color: #0b3d91;
+}
+
+.citation-auteur {
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #c8553d;
+    margin-top: 24px;
+}
+
+/* Photo agrandie par-dessus la page */
+.agrandi {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+    cursor: pointer;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.agrandi.visible {
+    display: block;
+}
+
+.agrandi img {
+    max-height: 80%;
+    margin: 0 auto;
+    border: 10px solid #ffffff;
+}
+
+/* ---------- 16. Mode sombre (classe ajoutée sur body par JS) ---------- */
+body.sombre {
+    background-color: #121a23;
+    color: #e6e6e6;
+}
+
+body.sombre h1,
+body.sombre h2,
+body.sombre h3 {
+    color: #ffffff;
+}
+
+body.sombre header,
+body.sombre .titre-page,
+body.sombre .hero {
+    background-color: #1b2632;
+    border-color: #2c3a48;
+}
+
+body.sombre nav a,
+body.sombre .btn-sombre {
+    color: #e6e6e6;
+    border-color: #e6e6e6;
+}
+
+body.sombre .section-bleue,
+body.sombre .section-grise {
+    background-color: #18222d;
+}
+
+body.sombre .atout {
+    background-color: #24476b;
+}
+
+body.sombre .carte,
+body.sombre .temoignage,
+body.sombre .formulaire {
+    background-color: #1b2632;
+    border-color: #2c3a48;
+}
+
+body.sombre header .logo {
+    color: #9fcbee;
+}
+
+/* Boutons : clairs sur fond sombre pour rester visibles */
+body.sombre .btn {
+    background-color: #e3effa;
+    border-color: #e3effa;
+    color: #1d2731;
+}
+
+body.sombre .btn-clair {
+    background-color: transparent;
+    border-color: #e6e6e6;
+    color: #e6e6e6;
+}
+
+body.sombre .btn-blanc {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: #0b3d91;
+}
+
+body.sombre .btn:hover {
+    background-color: #c8553d;
+    border-color: #c8553d;
+    color: #ffffff;
+}
+
+body.sombre .fiche-infos {
+    background-color: #1b2632;
+}
+
+body.sombre .fiche-infos::after {       /* dents de la couleur du fond sombre */
+    background-image: linear-gradient(225deg, transparent 22.6px, #121a23 22.6px),
+                      linear-gradient(135deg, transparent 22.6px, #121a23 22.6px);
+}
+
+body.sombre .ticket-sous,
+body.sombre .ticket-fin {
+    color: #b9b9b9;
+    border-color: #e6e6e6;
+}
+
+body.sombre .mois-chaud td,
+body.sombre tr.mois-chaud:nth-child(even) td {
+    background-color: #3a2a22;
+}
+
+body.sombre .citation {
+    background-color: #18222d;
+}
+
+body.sombre .citation-texte {
+    color: #9fcbee;
+}
+
+body.sombre .frise strong {
+    color: #9fcbee;
+}
+
+body.sombre tr:nth-child(even) td {
+    background-color: #1f2b37;
+}
+
+/* ---------- 17. Adaptation tablette et téléphone ---------- */
+/* Écran moyen : menu sous le logo */
+@media (max-width: 1150px) {
+    .entete {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+    }
+}
+
+@media (max-width: 900px) {
+    h1 { font-size: 40px; }
+    h2 { font-size: 28px; }
+
+    .entete {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        order: 3;               /* le menu passe sous le logo */
+        width: 100%;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .hero,
+    .numero-ligne,
+    .histoire,
+    .fiche,
+    .pied {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-images {
+        min-height: 400px;
+    }
+
+    .hero-images .petite {
+        display: none;
+    }
+
+    .numero-ligne:nth-child(even) .numero-image {
+        order: 0;
+    }
+
+    .atouts,
+    .grille-cartes,
+    .temoignages {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .etapes,
+    .mur-photos {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .citation-texte {
+        font-size: 60px;
+    }
+}
+
+@media (max-width: 600px) {
+    section { padding: 50px 0; }
+
+    .atouts,
+    .grille-cartes,
+    .temoignages,
+    .etapes,
+    .mur-photos {
+        grid-template-columns: 1fr;
+    }
+
+    .citation-texte {
+        font-size: 42px;
+    }
+
+    .formulaire {
+        padding: 22px;
+    }
+
+    .bandeau a {
+        margin: 0 6px;
+        font-size: 12px;
+    }
+}

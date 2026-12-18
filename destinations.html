@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Évasion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <script src="js/donnees.js" defer></script>
+    <script src="js/commun.js" defer></script>
+    <script src="js/destinations.js" defer></script>
+</head>
+<body>
+
+        <!-- Bandeau du haut -->
+    <div class="bandeau">
+        <a href="destinations.html#tunisie">Tunisie</a>
+        <a href="destinations.html#monde">Monde</a>
+        <a href="bourdain.html">Bourdain</a>
+        <a href="preferences.html">Voyage sur mesure</a>
+    </div>
+
+    <!-- En-tête -->
+    <header>
+        <div class="conteneur entete">
+            <a href="index.html" class="logo"><img src="images/logo.jpg" alt="Logo Évasion"><span class="logo-texte">Évasion<span>GUIDE DE VOYAGE</span></span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="preferences.html">Mes préférences</a></li>
+                    <li><a href="bourdain.html">Bourdain</a></li>
+                </ul>
+            </nav>
+            <div class="actions">
+                <button class="btn-sombre" id="btnSombre" title="Mode sombre">🌙</button>
+                <a href="preferences.html" class="btn">Commencer</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Bandeau de titre de la page -->
+        <section class="titre-page">
+            <div class="conteneur">
+                <p class="etiquette">Tunisie et monde</p>
+                <h1>Toutes nos destinations</h1>
+                <p>La Tunisie d'abord, puis nos coups de cœur dans le reste du monde.</p>
+            </div>
+        </section>
+
+        <!-- Barre de recherche -->
+        <div class="conteneur zone-recherche">
+            <div class="champ">
+                <label for="recherche">Rechercher une destination</label>
+                <input type="text" id="recherche" placeholder="Ex : Djerba, Japon, Rome...">
+            </div>
+            <p class="aucun-resultat" id="aucunResultat">Aucune destination ne correspond à votre recherche.</p>
+        </div>
+
+        <!-- Destinations en Tunisie (cartes générées par js/destinations.js) -->
+        <section id="tunisie">
+            <div class="conteneur">
+                <p class="etiquette">Notre pays</p>
+                <h2>La Tunisie</h2>
+                <div class="grille-cartes" id="grilleTunisie"></div>
+            </div>
+        </section>
+
+        <!-- Destinations dans le monde -->
+        <section class="section-grise" id="monde">
+            <div class="conteneur">
+                <p class="etiquette">Ailleurs</p>
+                <h2>Le monde</h2>
+                <div class="grille-cartes" id="grilleMonde"></div>
+            </div>
+        </section>
+    </main>
+
+        <!-- Pied de page -->
+    <footer>
+        <div class="conteneur">
+            <div class="pied">
+                <div>
+                    <a href="index.html" class="logo">Évasion</a>
+                    <p>Le guide de voyage qui met la Tunisie à l'honneur, sans oublier le reste du monde.</p>
+                </div>
+                <div>
+                    <h3>Explorer</h3>
+                    <ul>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="preferences.html">Mes préférences</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Évasion</h3>
+                    <ul>
+                        <li><a href="bourdain.html">Anthony Bourdain</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="copyright">© <span id="annee">2026</span> Évasion - Projet de développement web, ISET</p>
+        </div>
+    </footer>
+
+</body>
+</html>

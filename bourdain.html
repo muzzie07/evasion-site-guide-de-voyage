@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyager comme Bourdain - Évasion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <script src="js/donnees.js" defer></script>
+    <script src="js/commun.js" defer></script>
+    <script src="js/bourdain.js" defer></script>
+</head>
+<body>
+
+        <!-- Bandeau du haut -->
+    <div class="bandeau">
+        <a href="destinations.html#tunisie">Tunisie</a>
+        <a href="destinations.html#monde">Monde</a>
+        <a href="bourdain.html">Bourdain</a>
+        <a href="preferences.html">Voyage sur mesure</a>
+    </div>
+
+    <!-- En-tête -->
+    <header>
+        <div class="conteneur entete">
+            <a href="index.html" class="logo"><img src="images/logo.jpg" alt="Logo Évasion"><span class="logo-texte">Évasion<span>GUIDE DE VOYAGE</span></span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="preferences.html">Mes préférences</a></li>
+                    <li><a href="bourdain.html">Bourdain</a></li>
+                </ul>
+            </nav>
+            <div class="actions">
+                <button class="btn-sombre" id="btnSombre" title="Mode sombre">🌙</button>
+                <a href="preferences.html" class="btn">Commencer</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Bandeau de titre de la page -->
+        <section class="titre-page titre-bourdain">
+            <div class="conteneur">
+                <p class="etiquette">Hommage à Anthony Bourdain · 1956 - 2018</p>
+                <h1>Voyager comme Bourdain</h1>
+                <p>Chef, écrivain et voyageur, il a appris à des millions de personnes à découvrir le monde par sa cuisine.</p>
+            </div>
+        </section>
+
+        <!-- 1. Son histoire en bref + frise générée par js/bourdain.js -->
+        <section>
+            <div class="conteneur histoire">
+                <div class="histoire-texte">
+                    <p class="etiquette">Son histoire</p>
+                    <h2>Du fond des cuisines au bout du monde</h2>
+                    <p>Né à New York en 1956, Anthony Bourdain apprend le métier à l'Institut culinaire d'Amérique, puis passe plus de vingt ans derrière les fourneaux des restaurants new-yorkais, jusqu'à devenir chef de la brasserie Les Halles.</p>
+                    <p>En 2000, son livre <em>Kitchen Confidential</em> raconte sans filtre la vie en cuisine et devient un best-seller. La télévision lui ouvre alors la porte du monde entier.</p>
+                    <p>Pendant près de vingt ans, de <em>A Cook's Tour</em> à <em>Parts Unknown</em>, il voyage partout, s'assoit à la table des habitants et raconte les pays à travers ce que les gens mangent. Il nous a quittés en juin 2018, en France, pendant un tournage.</p>
+                </div>
+                <ol class="frise" id="frise"></ol>
+            </div>
+        </section>
+
+        <!-- 2. Le mur du souvenir : photos générées par js/bourdain.js -->
+        <section class="mur">
+            <div class="conteneur centre">
+                <p class="etiquette">Le mur du souvenir</p>
+                <h2>Quelques moments sur la route</h2>
+                <p class="intro">Cliquez sur une photo pour l'agrandir.</p>
+                <div class="mur-photos" id="murPhotos"></div>
+            </div>
+        </section>
+
+        <!-- 3. Sa phrase, en grand -->
+        <section class="citation">
+            <div class="conteneur centre">
+                <p class="citation-texte">“Be open to experience.”</p>
+                <p class="citation-auteur">Anthony Bourdain</p>
+            </div>
+        </section>
+
+        <!-- 4. Conseils pour voyager comme lui -->
+        <section class="section-bleue">
+            <div class="conteneur centre">
+                <p class="etiquette">Ses leçons de voyage</p>
+                <h2>Comment voyager comme Bourdain</h2>
+                <p class="intro">Pas besoin d'une équipe de télévision : il suffit d'un peu de curiosité.</p>
+                <div class="atouts">
+                    <div class="atout">
+                        <div class="icone">🍜</div>
+                        <h3>Mangez dans la rue</h3>
+                        <p>Les meilleurs plats sont souvent dans les marchés et les petites gargotes, pas dans les restaurants pour touristes.</p>
+                    </div>
+                    <div class="atout">
+                        <div class="icone">🤝</div>
+                        <h3>Acceptez l'invitation</h3>
+                        <p>Quand quelqu'un vous invite à sa table, dites oui. C'est la meilleure façon de comprendre un pays.</p>
+                    </div>
+                    <div class="atout">
+                        <div class="icone">👂</div>
+                        <h3>Écoutez les gens</h3>
+                        <p>Posez des questions, laissez parler les habitants et oubliez vos idées toutes faites.</p>
+                    </div>
+                    <div class="atout">
+                        <div class="icone">🧭</div>
+                        <h3>Perdez-vous un peu</h3>
+                        <p>Sortez du programme prévu : les plus belles surprises arrivent quand on ne les attend pas.</p>
+                    </div>
+                    <div class="atout">
+                        <div class="icone">🍽️</div>
+                        <h3>Goûtez à tout</h3>
+                        <p>Même ce qui vous paraît étrange. Un plat inconnu peut devenir votre meilleur souvenir.</p>
+                    </div>
+                    <div class="atout">
+                        <div class="icone">🎒</div>
+                        <h3>Voyagez léger</h3>
+                        <p>Moins de bagages, plus de liberté : on bouge plus facilement et on reste ouvert aux imprévus.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Appel à l'action -->
+        <section class="appel">
+            <div class="conteneur">
+                <h2>À votre tour de partir</h2>
+                <p>Dites-nous ce que vous aimez et recevez par email les destinations faites pour vous.</p>
+                <a href="preferences.html" class="btn btn-blanc">Mes préférences</a>
+            </div>
+        </section>
+
+        <!-- Fenêtre pour voir une photo en grand (affichée par JS) -->
+        <div class="agrandi" id="agrandi">
+            <img src="images/souvenir-1.jpg" alt="" id="agrandiImage">
+        </div>
+    </main>
+
+        <!-- Pied de page -->
+    <footer>
+        <div class="conteneur">
+            <div class="pied">
+                <div>
+                    <a href="index.html" class="logo">Évasion</a>
+                    <p>Le guide de voyage qui met la Tunisie à l'honneur, sans oublier le reste du monde.</p>
+                </div>
+                <div>
+                    <h3>Explorer</h3>
+                    <ul>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="preferences.html">Mes préférences</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Évasion</h3>
+                    <ul>
+                        <li><a href="bourdain.html">Anthony Bourdain</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="copyright">© <span id="annee">2026</span> Évasion - Projet de développement web, ISET</p>
+        </div>
+    </footer>
+
+</body>
+</html>

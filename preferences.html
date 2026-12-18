@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes préférences - Évasion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <script src="js/donnees.js" defer></script>
+    <script src="js/commun.js" defer></script>
+    <!-- ===== Service externe EmailJS (seule exception au cours) ===== -->
+    <!-- Bibliothèque EmailJS + mes identifiants (js/config-email.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+    <script src="js/config-email.js" defer></script>
+    <script src="js/preferences.js" defer></script>
+</head>
+<body>
+
+        <!-- Bandeau du haut -->
+    <div class="bandeau">
+        <a href="destinations.html#tunisie">Tunisie</a>
+        <a href="destinations.html#monde">Monde</a>
+        <a href="bourdain.html">Bourdain</a>
+        <a href="preferences.html">Voyage sur mesure</a>
+    </div>
+
+    <!-- En-tête -->
+    <header>
+        <div class="conteneur entete">
+            <a href="index.html" class="logo"><img src="images/logo.jpg" alt="Logo Évasion"><span class="logo-texte">Évasion<span>GUIDE DE VOYAGE</span></span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="preferences.html">Mes préférences</a></li>
+                    <li><a href="bourdain.html">Bourdain</a></li>
+                </ul>
+            </nav>
+            <div class="actions">
+                <button class="btn-sombre" id="btnSombre" title="Mode sombre">🌙</button>
+                <a href="preferences.html" class="btn">Commencer</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Bandeau de titre de la page -->
+        <section class="titre-page titre-preferences">
+            <div class="conteneur">
+                <p class="etiquette">Voyage sur mesure</p>
+                <h1>Mes préférences de vacances</h1>
+                <p>Répondez à quelques questions : on vous propose les destinations idéales, avec les liens pour réserver, directement dans votre boîte mail.</p>
+            </div>
+        </section>
+
+        <!-- 1. Le formulaire (vérifié par js/preferences.js) -->
+        <section id="sectionFormulaire">
+            <div class="conteneur">
+                <p class="etiquette centre">Parlez-nous de vous</p>
+                <h2 class="centre">Votre voyage idéal en 8 questions</h2>
+                <p class="intro centre">Tous les champs sont obligatoires.</p>
+
+                <form class="formulaire" id="formPreferences" name="formPreferences">
+                    <div class="champ" id="champPrenom">
+                        <label for="prenom">1. Votre prénom</label>
+                        <input type="text" id="prenom" name="prenom" placeholder="Ex : Amira">
+                        <p class="message-erreur"></p>
+                    </div>
+
+                    <div class="champ" id="champEmail">
+                        <label for="email">2. Votre email</label>
+                        <input type="email" id="email" name="email" placeholder="Ex : amira@gmail.com">
+                        <p class="message-erreur"></p>
+                    </div>
+
+                    <div class="champ" id="champBudget">
+                        <label for="budget">3. Votre budget</label>
+                        <select id="budget" name="budget">
+                            <option value="">-- Choisissez --</option>
+                            <option value="petit">Petit (moins de 150 DT par jour)</option>
+                            <option value="moyen">Moyen (150 à 350 DT par jour)</option>
+                            <option value="eleve">Élevé (plus de 350 DT par jour)</option>
+                        </select>
+                        <p class="message-erreur"></p>
+                    </div>
+
+                    <div class="champ choix" id="champClimat">
+                        <span class="libelle">4. Le climat que vous préférez</span>
+                        <label><input type="radio" name="climat" value="chaud"> Chaud ☀️</label>
+                        <label><input type="radio" name="climat" value="doux"> Doux 🌤️</label>
+                        <label><input type="radio" name="climat" value="frais"> Frais 🌥️</label>
+                        <label><input type="radio" name="climat" value="tous"> Peu importe</label>
+                        <p class="message-erreur"></p>
+                    </div>
+
+                    <div class="champ choix" id="champStyles">
+                        <span class="libelle">5. Ce que vous aimez (plusieurs choix possibles)</span>
+                        <label><input type="checkbox" name="styles" value="plage"> Plage</label>
+                        <label><input type="checkbox" name="styles" value="desert"> Désert</label>
+                        <label><input type="checkbox" name="styles" value="culture"> Culture</label>
+                        <label><input type="checkbox" name="styles" value="ville"> Ville</label>
+                        <label><input type="checkbox" name="styles" value="gastronomie"> Gastronomie</label>
+                        <label><input type="checkbox" name="styles" value="nature"> Nature</label>
+                        <p class="message-erreur"></p>
+                    </div>
+
+                    <div class="champ" id="champDuree">
+                        <label for="duree">6. Durée du séjour (en jours)</label>
+                        <input type="number" id="duree" name="duree" min="1" max="30" placeholder="Ex : 7">
+                        <p class="message-erreur"></p>
+                    </div>
+
+                    <div class="champ choix" id="champZone">
+                        <span class="libelle">7. Où voulez-vous partir ?</span>
+                        <label><input type="radio" name="zone" value="tunisie"> En Tunisie</label>
+                        <label><input type="radio" name="zone" value="monde"> À l'étranger</label>
+                        <label><input type="radio" name="zone" value="tous"> Les deux</label>
+                        <p class="message-erreur"></p>
+                    </div>
+
+                    <div class="champ choix" id="champCompagnie">
+                        <span class="libelle">8. Vous partez...</span>
+                        <label><input type="radio" name="compagnie" value="solo"> Seul(e)</label>
+                        <label><input type="radio" name="compagnie" value="couple"> En couple</label>
+                        <label><input type="radio" name="compagnie" value="famille"> En famille</label>
+                        <label><input type="radio" name="compagnie" value="amis"> Entre amis</label>
+                        <p class="message-erreur"></p>
+                    </div>
+
+                    <button type="submit" class="btn">Trouver mes destinations</button>
+                    <button type="reset" class="btn btn-clair">Effacer</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. Message après l'envoi (affiché par JS à la place du formulaire) -->
+        <section class="confirmation" id="confirmation">
+            <div class="conteneur centre">
+                <div class="confirmation-icone">✉️</div>
+                <h2 id="titreConfirmation">Envoi en cours...</h2>
+                <p class="intro" id="texteConfirmation"></p>
+                <button class="btn btn-clair" id="btnRecommencer">Refaire le formulaire</button>
+            </div>
+        </section>
+    </main>
+
+        <!-- Pied de page -->
+    <footer>
+        <div class="conteneur">
+            <div class="pied">
+                <div>
+                    <a href="index.html" class="logo">Évasion</a>
+                    <p>Le guide de voyage qui met la Tunisie à l'honneur, sans oublier le reste du monde.</p>
+                </div>
+                <div>
+                    <h3>Explorer</h3>
+                    <ul>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="preferences.html">Mes préférences</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Évasion</h3>
+                    <ul>
+                        <li><a href="bourdain.html">Anthony Bourdain</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="copyright">© <span id="annee">2026</span> Évasion - Projet de développement web, ISET</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destination - Évasion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <script src="js/donnees.js" defer></script>
+    <script src="js/commun.js" defer></script>
+    <script src="js/destination.js" defer></script>
+</head>
+<body>
+
+        <!-- Bandeau du haut -->
+    <div class="bandeau">
+        <a href="destinations.html#tunisie">Tunisie</a>
+        <a href="destinations.html#monde">Monde</a>
+        <a href="bourdain.html">Bourdain</a>
+        <a href="preferences.html">Voyage sur mesure</a>
+    </div>
+
+    <!-- En-tête -->
+    <header>
+        <div class="conteneur entete">
+            <a href="index.html" class="logo"><img src="images/logo.jpg" alt="Logo Évasion"><span class="logo-texte">Évasion<span>GUIDE DE VOYAGE</span></span></a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="destinations.html">Destinations</a></li>
+                    <li><a href="preferences.html">Mes préférences</a></li>
+                    <li><a href="bourdain.html">Bourdain</a></li>
+                </ul>
+            </nav>
+            <div class="actions">
+                <button class="btn-sombre" id="btnSombre" title="Mode sombre">🌙</button>
+                <a href="preferences.html" class="btn">Commencer</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Bandeau : photo de la destination mise par JS -->
+        <section class="titre-page titre-fiche" id="bandeau">
+            <div class="conteneur">
+                <p class="etiquette" id="fichePays">Fiche destination</p>
+                <h1 id="ficheNom">Destination</h1>
+                <p id="ficheSaison"></p>
+            </div>
+        </section>
+
+        <!-- Destination introuvable (affiché par JS si l'id n'existe pas) -->
+        <section class="introuvable" id="introuvable">
+            <div class="conteneur centre">
+                <h2>Destination introuvable</h2>
+                <p class="intro">Cette fiche n'existe pas ou le lien est incomplet.</p>
+                <a href="destinations.html" class="btn">Voir toutes les destinations</a>
+            </div>
+        </section>
+
+        <!-- Contenu de la fiche (rempli par js/destination.js) -->
+        <div id="fiche">
+            <section>
+                <div class="conteneur fiche">
+                    <div>
+                        <p class="etiquette">À découvrir</p>
+                        <h2 id="ficheTitre">Pourquoi partir ?</h2>
+                        <p class="fiche-description" id="ficheDescription"></p>
+                        <h3>À faire sur place</h3>
+                        <ul class="liste-activites" id="ficheActivites"></ul>
+                    </div>
+
+                    <!-- Encadré d'informations pratiques -->
+                    <aside class="fiche-infos">
+                        <h3 class="ticket-titre">En bref</h3>
+                        <p class="ticket-sous">Évasion · Guide de voyage</p>
+                        <table class="tableau-infos">
+                            <tr><td>Prix moyen</td><td id="infoPrix"></td></tr>
+                            <tr><td>Note</td><td id="infoNote"></td></tr>
+                            <tr><td>Climat</td><td id="infoClimat"></td></tr>
+                            <tr><td>Budget</td><td id="infoBudget"></td></tr>
+                            <tr><td>Idéal pour</td><td id="infoStyles"></td></tr>
+                        </table>
+                        <p class="etiquette">Réserver</p>
+                        <div class="liens-reservation">
+                            <a href="#" class="btn" id="lienBooking" target="_blank">Hôtels</a>
+                            <a href="#" class="btn" id="lienAirbnb" target="_blank">Airbnb</a>
+                            <a href="#" class="btn" id="lienVols" target="_blank">Vols</a>
+                        </div>
+                        <button class="btn btn-clair" id="btnRetour">← Retour</button>
+                        <p class="ticket-fin">*** Bon voyage ! ***</p>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- Météo mois par mois : tableau généré avec insertRow / insertCell -->
+            <section class="section-grise">
+                <div class="conteneur meteo">
+                    <p class="etiquette centre">Météo</p>
+                    <h2 class="centre">Quel temps fait-il ?</h2>
+                    <p class="intro centre">Températures moyennes de l'après-midi, mois par mois.</p>
+                    <table id="tableMeteo">
+                        <tr><th>Mois</th><th>Température</th><th>Ressenti</th></tr>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Appel à l'action -->
+            <section class="appel">
+                <div class="conteneur">
+                    <h2>Vous hésitez encore ?</h2>
+                    <p>Répondez à quelques questions et recevez par email les destinations faites pour vous.</p>
+                    <a href="preferences.html" class="btn btn-blanc">Mes préférences</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+        <!-- Pied de page -->
+    <footer>
+        <div class="conteneur">
+            <div class="pied">
+                <div>
+                    <a href="index.html" class="logo">Évasion</a>
+                    <p>Le guide de voyage qui met la Tunisie à l'honneur, sans oublier le reste du monde.</p>
+                </div>
+                <div>
+                    <h3>Explorer</h3>
+                    <ul>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="preferences.html">Mes préférences</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Évasion</h3>
+                    <ul>
+                        <li><a href="bourdain.html">Anthony Bourdain</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="copyright">© <span id="annee">2026</span> Évasion - Projet de développement web, ISET</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+Crédits des images
+==================
+Images fournies par l'auteur du projet : djerba, sidibousaid, tozeur, tabarka,
+hammamet, kairouan, slide-sahara, slide-carthage, slide-eljem, bourdain,
+banniere, logo.
+
+Images de Wikimedia Commons (licences libres) :
+- paris.jpg      Getfunky Paris, CC BY 2.0
+                 https://commons.wikimedia.org/wiki/File:Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg
+- istanbul.jpg   Arild Vågen, CC BY-SA 3.0
+                 https://commons.wikimedia.org/wiki/File:Hagia_Sophia_Mars_2013.jpg
+- marrakech.jpg  Herokk, CC BY-SA 4.0
+                 https://commons.wikimedia.org/wiki/File:Jemaa_el-Fnaa_Marrakech_at_sunset.jpg
+- rome.jpg       Diliff, CC BY-SA 2.5
+                 https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg
+- tokyo.jpg      Benh LIEU SONG, CC BY-SA 2.0
+                 https://commons.wikimedia.org/wiki/File:Tokyo_Shibuya_Scramble_Crossing_2018-10-09.jpg
+- barcelone.jpg  Bernard Gagnon, CC BY-SA 3.0 (Park Güell)
+                 https://commons.wikimedia.org/wiki/File:Park_G%C3%BCell_02.jpg
